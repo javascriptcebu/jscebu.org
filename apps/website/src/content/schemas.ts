@@ -34,6 +34,26 @@ export const linkSchema = z.object({
   order: z.number(),
 });
 
+/** One Hacktoberfest Cebu edition. The home page shows the newest edition large and earlier ones small. */
+export const hacktoberfestSchema = <T extends z.ZodType>({ image }: { image: () => T }) =>
+  z.object({
+    id: z.string(),
+    year: z.number().int(),
+    intro: z.string(),
+    winners: z
+      .array(
+        z.object({
+          project: z.string(),
+          summary: z.string(),
+          award: z.string(),
+          repo: z.string().url(),
+          /** The team with their award, relative to hacktoberfest.json. */
+          photo: image(),
+        }),
+      )
+      .min(1),
+  });
+
 export const pageSchema = z.object({
   title: z.string(),
   description: z.string(),

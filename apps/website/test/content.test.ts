@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { linkSchema, organizerSchema, pageSchema, projectSchema } from '../src/content/schemas.ts';
+import { hacktoberfestSchema, linkSchema, organizerSchema, pageSchema, projectSchema } from '../src/content/schemas.ts';
 
 const content = new URL('../src/content/', import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, content), 'utf8');
@@ -47,6 +47,26 @@ describe('site content', () => {
   it('features Cebby as the only project', () => {
     const cebby = projectSchema({ image: () => z.string() }).parse(frontmatter(read('projects/cebby.md')));
     expect(cebby).toMatchObject({ name: 'Cebby', url: 'https://www.getcebby.com', featured: true, status: 'active' });
+  });
+
+  it('lists the Hacktoberfest Cebu 2025 winners, each with a team photo that exists in the repo', () => {
+    const editions = z.array(hacktoberfestSchema({ image: () => z.string() })).parse(JSON.parse(read('hacktoberfest.json')));
+    expect(editions.find((e) => e.year === 2025)?.winners.map((w) => [w.project, w.award])).toEqual([
+      ['Totoo Ba Ito?', 'Best overall project'],
+      ['Barangay Konek', 'Best use of blockchain'],
+      ['Quiz Attack', 'Best use of AI'],
+      ['BayanihanCebu', 'Best Easter egg'],
+    ]);
+    for (const w of editions.flatMap((e) => e.winners)) expect(existsSync(new URL(w.photo, new URL('hacktoberfest.json', content))), w.project).toBe(true);
+  });
+
+  it('keeps the draft 2026 placeholders out of the site', () => {
+    expect(read('hacktoberfest.json')).not.toMatch(/draft|to confirm/i);
+    expect(readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8')).not.toMatch(/draft|to confirm/i);
+  });
+
+  it('keeps the home page #events anchor that /events redirects to', () => {
+    expect(readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8')).toContain('id="events"');
   });
 
   it('keeps the mission verbatim on the about page', () => {
