@@ -1,133 +1,289 @@
 ---
-import { brand } from '@jscebu/brand';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import codeReviews from '../assets/home/better-code-reviews.jpg';
+import group from '../assets/home/community-group.jpg';
+import gatsbyWorkshop from '../assets/home/gatsby-workshop.jpg';
+import howWeWork from '../assets/home/how-we-work-with-ai.jpg';
+import reactNative from '../assets/home/react-native-series.jpg';
+import typescriptPatterns from '../assets/home/typescript-patterns.jpg';
 import Cursor from '../components/Cursor.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import Sticker from '../components/Sticker.astro';
+import WinnerCard from '../components/WinnerCard.astro';
 import Site from '../layouts/Site.astro';
 
-const featured = (await getCollection('projects', ({ data }) => data.featured)).sort((a, b) => a.data.order - b.data.order);
-const links = (await getCollection('links')).sort((a, b) => a.data.order - b.data.order);
-const photo = brand.assets.find((a) => a.id === 'photo')!.path;
+const events = 'https://www.getcebby.com/events';
+const facebook = 'https://www.facebook.com/JavaScriptCebu/';
 
-const work = [
-  { title: 'Meetups', text: 'Talks, demos and lightning talks from developers building in Cebu.' },
-  { title: 'Workshops', text: 'Hands-on sessions, from automated testing to building with AI.' },
-  { title: 'Hacktoberfest Cebu', text: 'A month of open source every October, with partner communities.', href: 'https://hacktoberfest.jscebu.org' },
+const editions = (await getCollection('hacktoberfest')).map((e) => e.data).sort((a, b) => b.year - a.year);
+const [latest, ...earlier] = editions;
+
+const reasons: { title: string; text: string; proof: string; photo: ImageMetadata; alt: string; caption: string; graphic?: boolean }[] = [
+  {
+    title: 'See how others work with AI',
+    text: 'A polished demo can leave a lot out. We want to talk through the prompts, the reviews, what we still do by hand and what went wrong.',
+    proof: 'In November 2026, we invited everyone to map their workflows on a shared board online. Developers, QA engineers, designers and founders were welcome at any skill level.',
+    photo: howWeWork,
+    alt: 'Event graphic: How we work with AI, a collaborative workflow-mapping session, Saturday November 21, online',
+    caption: 'How We Work With AI, online, November 2026',
+    graphic: true,
+  },
+  {
+    title: 'Learn to judge the code AI writes',
+    text: 'AI can sound confident even when its code is wrong. Learn how experienced developers test that code, review it and decide when to throw it away.',
+    proof: 'We ran three workshops on automated testing in 2024. In 2025, we revisited the topic with AI helping us write the tests.',
+    photo: typescriptPatterns,
+    alt: 'People on laptops around a wooden table, following a talk on a screen',
+    caption: 'TypeScript Patterns, enspace Cebu, December 2023',
+  },
+  {
+    title: 'Ask someone who has been there',
+    text: 'Which job should I take? Is this code worth rewriting? What should I learn next? Someone who knows you and Cebu can help you think it through.',
+    proof: 'We’ve offered hands-on help from the start, with five beginner sessions and a hackathon from June to August 2019.',
+    photo: reactNative,
+    alt: 'A mentor leaning in to point something out on a laptop for two participants',
+    caption: 'React Native series, LegalMatch Philippines, March 2020',
+  },
+  {
+    title: 'Get to know each other',
+    text: 'Find friends to build with, people who know your work and someone to message when you’re stuck.',
+    proof: 'We first held Beplop Night in 2019. We’ve brought it back several times since for beef loaf, stories and plans for the year ahead.',
+    photo: codeReviews,
+    alt: 'A member grinning with a bite of pizza, with others talking around a table behind',
+    caption: 'Better Code Reviews, The Company Cebu, February 2023',
+  },
+];
+
+const timeline = [
+  { when: '2018–19', title: 'We met to teach each other frameworks', text: 'Vue Nights came first, followed by Angular Cebu and React Cebu. JavaScript Cebu held its first event in June 2019. That year also included a five-part React series and a hackathon.' },
+  { when: '2020–22', title: 'We moved online', text: 'We held webinars on testing, design and APIs, ran the first Cebu Hacktoberfest and played drawing games for a break.' },
+  { when: '2023', title: 'We met in person again', text: 'We talked about code reviews, 3D on the web and TypeScript patterns over pizza.' },
+  { when: '2024', title: 'We opened our laptops', text: 'We ran three workshops on automated testing and one on using a headless CMS. We also held a Strapi 5 release party.' },
+  { when: '2025', title: 'We learned to build with AI', text: 'AI4Devs ran for five Sundays and ended with a mini hackathon. In October, teams shipped open-source projects for Cebu.' },
+  { when: '2026', title: 'We had a quiet year', text: 'JavaScript Cebu wasn’t very active for most of 2026. We still helped run Hacktoberfest with other Cebu tech communities, and in November we invited everyone to compare AI workflows online.' },
+  { when: 'Next', title: 'More events that connect us', text: 'We want to bring Cebu’s tech communities together more often. Come help us plan the next one.', next: true },
+];
+
+const starts = [
+  { who: 'You’re a student', text: 'Real projects and people who remember being new.', step: 'Join a Hacktoberfest team.' },
+  { who: 'You write code for a living', text: 'Compare notes on AI with people who have deadlines too.', step: 'Bring your workflow to a session.' },
+  { who: 'You work in QA, design or product', text: 'We’d love to hear how AI fits into your work.', step: 'Come to the next open session.' },
+  { who: 'You have something to teach', text: 'A friendly room and a reason to finish that talk.', step: 'Email hello@jscebu.org.', href: 'mailto:hello@jscebu.org' },
 ];
 ---
 
 <Site
   title="JavaScript Cebu"
-  description="JavaScript Cebu is the JavaScript developer community in Cebu, Philippines: meetups, workshops and Hacktoberfest Cebu."
+  description="JavaScript Cebu brings together people who build software in Cebu, Philippines. We compare notes on how AI is changing our work and ship projects together."
   current="home"
 >
-  <div class="wrap">
-    <section id="hero" class="hero">
-      <div class="copy">
-        <p class="jc-label kicker">// cebu's javascript community</p>
-        <h1 class="jc-headline"><Cursor text="Build things. Ship them. Together" blink animate /></h1>
-        <p class="lede">Meetups, workshops and Hacktoberfest, run by developers in Cebu.</p>
-        <div class="actions">
-          <a class="btn primary jc-mono" href="#events">Upcoming events ↓</a>
-          <a class="btn jc-mono" href="#join">Join us</a>
+  <section id="hero" class="hero">
+    <Image class="jc-photo backdrop" src={gatsbyWorkshop} alt="Two people laughing together over their laptops at a workshop" widths={[800, 1200, 1800]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="wrap">
+      <h1 class="jc-headline"><span class="rise opener">You’ve got AI.</span> <Cursor text="Come find your people" blink animate /></h1>
+      <p class="lede">JavaScript Cebu brings together people who build software in Cebu. We compare notes on how AI is changing our work and ship projects together.</p>
+      <div class="actions">
+        <a class="btn primary jc-mono" href={events}>See upcoming events</a>
+        <a class="btn jc-mono" href="#why">What’s in it for me?</a>
+      </div>
+      <p class="jc-mono caption">Gatsby workshop, UP Cebu, October 2019</p>
+    </div>
+  </section>
+
+  <section id="why" class="band yellow">
+    <div class="wrap stack">
+      <h2 class="jc-headline question">So what’s in it for you?</h2>
+      <div class="then-now">
+        <div>
+          <h3>In 2019</h3>
+          <p>We promised to answer that in the invitation to our first event. Back then, you came to learn a new framework from someone who could make sense of the docs.</p>
+        </div>
+        <div>
+          <h3>Today</h3>
+          <p>AI can explain the docs anytime. What’s harder is deciding what to build, judging the code AI writes and finding people to build with. That’s why we come together now.</p>
         </div>
       </div>
-      <Sticker size="clamp(120px, 22vw, 232px)" class="hero-sticker" alt="" slap delay={750} />
-    </section>
+    </div>
+  </section>
 
-    <section id="what-we-do" class="block">
-      <h2 class="jc-label" data-reveal>What we do</h2>
-      <ul class="cards">
+  <section class="band dark" aria-label="Reasons to join">
+    <ul class="wrap reasons">
+      {
+        reasons.map((r) => (
+          <li data-reveal>
+            <figure>
+              <Image class:list={['jc-photo', { graphic: r.graphic }]} src={r.photo} alt={r.alt} widths={[480, 800, 1200]} sizes="(min-width: 860px) 520px, 100vw" />
+              <figcaption class="jc-mono caption">{r.caption}</figcaption>
+            </figure>
+            <div class="reason">
+              <h3 class="jc-headline">{r.title}</h3>
+              <p>{r.text}</p>
+              <p class="proof">{r.proof}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="story" class="band paper">
+    <div class="wrap stack">
+      <div class="intro">
+        <h2 class="jc-headline">We keep changing how we meet</h2>
+        <p>Our meetups have changed along with the way we learn to build software.</p>
+      </div>
+      <Image class="jc-photo group" src={group} alt="Dozens of community members packed together for a group photo" widths={[800, 1200, 1600]} sizes="(min-width: 1120px) 1072px, 100vw" />
+      <ol class="timeline">
         {
-          work.map((w, i) => (
-            <li data-reveal style={`--i: ${i + 1}`}>
-              {w.href ? (
-                <a class="lift" href={w.href}>
-                  <h3>{w.title} ↗</h3>
-                  <p>{w.text}</p>
-                </a>
-              ) : (
-                <div>
-                  <h3>{w.title}</h3>
-                  <p>{w.text}</p>
-                </div>
-              )}
+          timeline.map((t) => (
+            <li>
+              <p class="when">{t.when}</p>
+              <div>
+                <h3>{t.next ? <span class="mark">{t.title}</span> : t.title}</h3>
+                <p>{t.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="aside">We’ve also held in-service sessions in schools and led Vue.js training at the University of Cebu.</p>
+    </div>
+  </section>
+
+  <section id="built" class="band dark">
+    <div class="wrap stack">
+      <div class="intro">
+        <h2 class="jc-headline accent">What the teams built</h2>
+        <p>{latest.intro}</p>
+      </div>
+      <div class="winners">
+        {latest.winners.map((w) => <WinnerCard winner={w} year={latest.year} />)}
+      </div>
+      {
+        earlier.map((e) => (
+          <div class="earlier">
+            <h3>Winners from {e.year}</h3>
+            <div class="winners small">
+              {e.winners.map((w) => <WinnerCard winner={w} year={e.year} heading="h4" />)}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="join" class="band yellow">
+    <div class="wrap stack">
+      <div class="intro">
+        <h2 class="jc-headline">Here’s where to start</h2>
+        <Sticker size="clamp(110px, 14vw, 180px)" alt="" />
+      </div>
+      <ul class="starts">
+        {
+          starts.map((s) => (
+            <li>
+              <h3>{s.who}</h3>
+              <p>{s.text}</p>
+              <p class="step">{s.href ? <a href={s.href}>{s.step}</a> : s.step}</p>
             </li>
           ))
         }
       </ul>
-    </section>
-
-    <section id="events" class="block" data-reveal>
-      <h2 class="jc-label">Upcoming events</h2>
-      <p class="big">Our next meetups and workshops, along with every other Cebu tech event, are on Cebby.</p>
-      <div class="actions">
-        <a class="btn primary jc-mono" href="https://www.getcebby.com">See events on Cebby ↗</a>
-        <a class="btn jc-mono" href="https://www.facebook.com/JavaScriptCebu/events">Facebook events ↗</a>
+      <div id="events" class="actions">
+        <a class="btn primary jc-mono" href={events}>See upcoming events</a>
+        <a class="btn jc-mono" href={facebook}>Follow on Facebook</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="projects" class="block" data-reveal>
-      <h2 class="jc-label">Featured project</h2>
-      <div class="projects">
-        {featured.map((entry) => <ProjectCard entry={entry} />)}
-      </div>
-      <a class="jc-mono more" href="/projects/">All projects →</a>
-    </section>
-
-    <section id="community" class="block" data-reveal>
-      <figure class="photo">
-        <img class="jc-photo" src={photo} alt="The JS Cebu community at a meetup" width="1728" height="1296" loading="lazy" />
-        <figcaption class="jc-label">The JS Cebu community at a meetup</figcaption>
-      </figure>
-    </section>
-
-    <section id="join" class="block" data-reveal>
-      <h2 class="jc-label">Join us</h2>
-      <p class="big">Come to a meetup, follow along online, or say hello.</p>
-      <ul class="join">
-        {links.map(({ data }) => <li><a class="btn jc-mono" href={data.url}>{data.label} ↗</a></li>)}
-      </ul>
-    </section>
-  </div>
+  <p class="wrap signoff">Build things. Ship them. Together.</p>
 </Site>
 
 <style>
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h2 {
+    max-width: 13ch;
+    font-size: clamp(36px, 5.4vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  section {
+    scroll-margin-top: 60px;
+  }
+
+  /* Hero: the photo fades into the ink background so the headline stays readable over it. */
   .hero {
     position: relative;
-    padding: 88px 0 72px;
+    isolation: isolate;
+    background: var(--jc-ink);
   }
-  .kicker {
-    margin: 0;
-    font-size: 13px;
-    color: var(--jc-accent);
+  .hero .backdrop {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    width: 100%;
+    height: 80%;
+    object-position: 48% 20%;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--jc-ink) 21%, color-mix(in srgb, var(--jc-ink) 82%, transparent) 44%, transparent 66%);
+  }
+  .hero .wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 22px;
+    min-height: clamp(780px, 62vw, 920px);
+    padding-block: 260px clamp(36px, 4vw, 56px);
   }
   h1 {
-    max-width: 12ch;
-    margin: 16px 0 0;
-    font-size: clamp(44px, 9vw, 96px);
-    line-height: 1;
-    letter-spacing: -0.02em;
+    margin: 0;
+    font-size: clamp(44px, 6.6vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
     color: var(--jc-accent);
   }
-  .lede {
-    max-width: 46ch;
-    margin: 22px 0 0;
-    font-size: 19px;
+  .opener {
+    display: block;
   }
+  .lede {
+    max-width: 50ch;
+    font-size: clamp(18px, 1.7vw, 22px);
+  }
+  .hero .caption {
+    color: var(--jc-text);
+  }
+  .caption {
+    font-size: 13px;
+    color: var(--jc-muted);
+  }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
+    gap: 12px;
   }
   .btn {
-    padding: 12px 16px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 0 20px;
+    border: 1px solid currentColor;
     border-radius: 6px;
-    border: 1px solid var(--jc-muted);
+    background: var(--jc-bg);
     color: var(--jc-text);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     text-decoration: none;
   }
@@ -136,112 +292,244 @@ const work = [
     background: var(--jc-accent);
     color: var(--jc-accent-text);
   }
-  .hero :global(.hero-sticker) {
-    display: block;
-    margin: 48px 0 0 8px;
-  }
-  @media (min-width: 900px) {
-    .hero :global(.hero-sticker) {
-      position: absolute;
-      top: 96px;
-      right: 24px;
-      margin: 0;
-    }
-  }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .kicker {
-      animation: fade-up 600ms var(--ease-out-expo) backwards;
-    }
-    .lede {
-      animation: fade-up 600ms var(--ease-out-expo) 450ms backwards;
-    }
-    .copy .actions {
-      animation: fade-up 600ms var(--ease-out-expo) 560ms backwards;
-    }
+  .band {
+    padding: clamp(60px, 6vw, 85px) 0;
+    background: var(--jc-bg);
+    color: var(--jc-text);
   }
-
-  .block {
-    padding: 56px 0;
-    border-top: 1px solid var(--jc-line);
-    scroll-margin-top: 72px;
+  .yellow {
+    --jc-bg: var(--jc-yellow);
+    --jc-text: var(--jc-ink);
+    --jc-accent: var(--jc-ink);
+    --jc-accent-text: var(--jc-yellow);
   }
-  .block h2 {
-    margin: 0 0 20px;
-    font-size: 13px;
+  .paper {
+    --jc-bg: var(--jc-paper);
+    --jc-text: var(--jc-ink);
+  }
+  .yellow a:focus-visible {
+    outline: 3px solid var(--jc-ink);
+    outline-offset: 3px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(36px, 5vw, 64px);
+  }
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px 48px;
+  }
+  .intro p {
+    max-width: 40ch;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+  .accent {
     color: var(--jc-accent);
   }
-  .big {
-    max-width: 40ch;
-    margin: 0;
-    font-size: clamp(22px, 3.2vw, 30px);
-    line-height: 1.3;
+
+  .question {
+    max-width: 11ch;
+    font-size: clamp(44px, 7.4vw, 100px);
+  }
+  .then-now {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 32px 64px;
+  }
+  .then-now > div {
+    padding-top: 20px;
+    border-top: 3px solid currentColor;
+  }
+  .then-now h3 {
+    font-size: 24px;
+  }
+  .then-now p {
+    max-width: 48ch;
+    margin-top: 8px;
+    font-size: 19px;
+    line-height: 1.55;
   }
 
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 16px;
-    margin: 0;
-    padding: 0;
+  .reasons {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(56px, 6vw, 88px);
     list-style: none;
   }
-  .cards li > * {
-    display: block;
-    height: 100%;
-    box-sizing: border-box;
-    padding: 24px;
-    border: 1px solid var(--jc-line);
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--jc-text) 3%, var(--jc-ink));
-    color: var(--jc-text);
-    text-decoration: none;
+  .reasons li {
+    display: grid;
+    gap: 28px clamp(28px, 5vw, 72px);
+    align-items: center;
   }
-  .cards a:hover {
-    border-color: var(--jc-accent);
+  @media (min-width: 860px) {
+    .reasons li {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .reasons li:nth-child(even) figure {
+      order: 1;
+    }
   }
-  .cards h3 {
+  figure {
     margin: 0;
-    font-size: 22px;
   }
-  .cards p {
-    margin: 8px 0 0;
+  figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    border-radius: 6px;
+  }
+  /* The event graphic is wider than the photos, so show all of it on its own yellow. */
+  figure img.graphic {
+    object-fit: contain;
+    background: var(--jc-yellow);
+  }
+  figcaption {
+    margin-top: 10px;
+  }
+  .reason h3 {
+    max-width: 15ch;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--jc-accent);
+    text-wrap: balance;
+  }
+  .reason p {
+    margin-top: 16px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  .reason .proof {
+    padding-top: 16px;
+    border-top: 1px solid color-mix(in srgb, var(--jc-text) 22%, transparent);
+    font-size: 16px;
     color: var(--jc-muted);
   }
 
-  .projects {
-    max-width: 760px;
-  }
-  .more {
-    display: inline-block;
-    margin-top: 16px;
-    font-size: 14px;
-    text-decoration: none;
-  }
-
-  .photo {
-    margin: 0;
-  }
-  .photo img {
+  .group {
     width: 100%;
     height: auto;
-    aspect-ratio: 21 / 9;
-    border-radius: 12px;
+    aspect-ratio: 21 / 8;
+    object-position: 50% 38%;
+    border-radius: 6px;
   }
-  .photo figcaption {
-    margin-top: 10px;
-    font-size: 12px;
-  }
-
-  .join {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 28px 0 0;
+  .timeline {
+    margin: 0;
     padding: 0;
+    border-bottom: 1px solid currentColor;
     list-style: none;
   }
-  .join a {
-    display: inline-block;
+  .timeline li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 40px;
+    padding: 22px 0;
+    border-top: 1px solid currentColor;
+  }
+  .when {
+    flex: 0 0 190px;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .timeline div {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+  .timeline h3 {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+  .timeline div p {
+    max-width: 62ch;
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .mark {
+    padding: 0 6px;
+    background: var(--jc-yellow);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .aside {
+    max-width: 52ch;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+
+  .winners {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 48px 32px;
+  }
+  .winners.small {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 32px 24px;
+  }
+  .earlier {
+    padding-top: 32px;
+    border-top: 1px solid color-mix(in srgb, var(--jc-text) 30%, transparent);
+  }
+  .earlier h3 {
+    margin-bottom: 24px;
+    font-size: 26px;
+  }
+
+  .starts {
+    margin: 0;
+    padding: 0;
+    border-bottom: 2px solid currentColor;
+    list-style: none;
+  }
+  .starts li {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 8px 32px;
+    padding: 22px 0;
+    border-top: 2px solid currentColor;
+  }
+  .starts h3 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .starts p {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .starts .step {
+    font-weight: 700;
+  }
+  #events {
+    scroll-margin-top: 50vh;
+  }
+
+  .signoff {
+    margin: 0 auto;
+    padding-top: 48px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--jc-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lede,
+    .hero .actions,
+    .hero .caption {
+      animation: fade-up 600ms var(--ease-out-expo) 450ms backwards;
+    }
+    .hero .actions {
+      animation-delay: 560ms;
+    }
+    .hero .caption {
+      animation-delay: 640ms;
+    }
   }
 </style>

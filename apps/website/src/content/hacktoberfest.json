@@ -1,0 +1,37 @@
+[
+  {
+    "id": "2025",
+    "year": 2025,
+    "intro": "These four projects were among the winners at Hacktoberfest Cebu 2025, which we ran with PizzaPy and Ethereum Philippines.",
+    "winners": [
+      {
+        "project": "Totoo Ba Ito?",
+        "summary": "Checks products against official FDA data.",
+        "award": "Best overall project",
+        "repo": "https://github.com/Neil-urk12/totoo-ba",
+        "photo": "../assets/hacktoberfest/2025-totoo-ba-ito.jpg"
+      },
+      {
+        "project": "Barangay Konek",
+        "summary": "Makes barangay services easier to reach.",
+        "award": "Best use of blockchain",
+        "repo": "https://github.com/robwilsoncaldosa/barangay-konek",
+        "photo": "../assets/hacktoberfest/2025-barangay-konek.jpg"
+      },
+      {
+        "project": "Quiz Attack",
+        "summary": "Turns studying into quiz battles between classmates.",
+        "award": "Best use of AI",
+        "repo": "https://github.com/EdocEdoc/quiz-atk-prj",
+        "photo": "../assets/hacktoberfest/2025-quiz-attack.jpg"
+      },
+      {
+        "project": "BayanihanCebu",
+        "summary": "Helps communities coordinate disaster relief.",
+        "award": "Best Easter egg",
+        "repo": "https://github.com/chelsepit/BayanihanCebu",
+        "photo": "../assets/hacktoberfest/2025-bayanihancebu.jpg"
+      }
+    ]
+  }
+]
