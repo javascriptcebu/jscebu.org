@@ -58,3 +58,15 @@ export const pageSchema = z.object({
   title: z.string(),
   description: z.string(),
 });
+
+/** A write-up at /articles/<file name>/. */
+export const articleSchema = <T extends z.ZodType>({ image }: { image: () => T }) =>
+  z.object({
+    title: z.string(),
+    description: z.string(),
+    author: z.string(),
+    /** The day it was published. */
+    date: z.coerce.date(),
+    /** Shown when the article is shared on Facebook and elsewhere. */
+    shareImage: image().optional(),
+  });

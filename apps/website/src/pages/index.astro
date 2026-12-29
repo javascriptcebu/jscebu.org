@@ -19,7 +19,7 @@ const facebook = 'https://www.facebook.com/JavaScriptCebu/';
 const editions = (await getCollection('hacktoberfest')).map((e) => e.data).sort((a, b) => b.year - a.year);
 const [latest, ...earlier] = editions;
 
-const reasons: { title: string; text: string; proof: string; photo: ImageMetadata; alt: string; caption: string; graphic?: boolean }[] = [
+const reasons: { title: string; text: string; proof: string; photo: ImageMetadata; alt: string; caption: string; graphic?: boolean; link?: { href: string; label: string } }[] = [
   {
     title: 'See how others work with AI',
     text: 'A polished demo can leave a lot out. We want to talk through the prompts, the reviews, what we still do by hand and what went wrong.',
@@ -28,6 +28,7 @@ const reasons: { title: string; text: string; proof: string; photo: ImageMetadat
     alt: 'Event graphic: How we work with AI, a collaborative workflow-mapping session, Saturday November 21, online',
     caption: 'How We Work With AI, online, November 2026',
     graphic: true,
+    link: { href: '/articles/how-we-work-with-ai/', label: 'See the workflows people mapped' },
   },
   {
     title: 'Learn to judge the code AI writes',
@@ -120,6 +121,7 @@ const starts = [
               <h3 class="jc-headline">{r.title}</h3>
               <p>{r.text}</p>
               <p class="proof">{r.proof}</p>
+              {r.link && <p><a href={r.link.href}>{r.link.label}</a></p>}
             </div>
           </li>
         ))

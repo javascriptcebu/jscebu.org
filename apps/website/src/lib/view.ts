@@ -21,3 +21,6 @@ export function asset(id: string): Asset {
 /** A standalone document for an example snippet, with brand URLs made same-origin so previews work before launch. */
 export const exampleDoc = (html: string) =>
   `<!doctype html><html><head><meta charset="utf-8"><style>html, body { margin: 0; }</style></head><body>${html.replaceAll(`${brand.site}/brand/`, '/brand/')}</body></html>`;
+
+/** An article's publish date, e.g. "December 29, 2026". Dates are stored without a time, so read them as UTC. */
+export const longDate = (date: Date) => date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
