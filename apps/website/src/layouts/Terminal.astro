@@ -10,11 +10,13 @@ interface Props {
   description: string;
   /** False for pages search engines shouldn't list, like the 404 page. */
   index?: boolean;
+  /** Path of the image shown when the page is shared; the brand photo by default. */
+  shareImage?: string;
 }
 
-const { title, description, index = true } = Astro.props;
+const { title, description, index = true, shareImage: sharePath } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const shareImage = new URL(brand.assets.find((a) => a.id === 'photo')!.path, Astro.site);
+const shareImage = new URL(sharePath ?? brand.assets.find((a) => a.id === 'photo')!.path, Astro.site);
 ---
 
 <!doctype html>

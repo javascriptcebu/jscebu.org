@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from 'astro:content';
+import Cursor from '../../components/Cursor.astro';
+import Site from '../../layouts/Site.astro';
+import { longDate } from '../../lib/view';
+
+export async function getStaticPaths() {
+  return (await getCollection('articles')).map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { title, description, author, date, shareImage } = article.data;
+const { Content } = await render(article);
+---
+
+<Site title={`${title} · JS Cebu`} {description} current="articles" shareImage={shareImage?.src}>
+  <article class="wrap">
+    <header class="page-head">
+      <p class="jc-label">// <a href="/articles/">articles</a></p>
+      <h1 class="jc-headline"><Cursor text={title} blink animate /></h1>
+      <p class="jc-mono meta">
+        {author} · <time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time>
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Site>
+
+<style>
+  .page-head h1 {
+    max-width: 18ch;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .page-head .meta {
+    font-size: 14px;
+    color: var(--jc-muted);
+  }
+  .prose {
+    max-width: 900px;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  .prose :global(:is(p, ul, ol, blockquote)) {
+    max-width: 66ch;
+    margin: 20px 0;
+  }
+  .prose :global(h2) {
+    margin: 64px 0 16px;
+    font-size: clamp(28px, 3.6vw, 36px);
+    line-height: 1.15;
+    color: var(--jc-accent);
+  }
+  .prose :global(h3) {
+    margin: 48px 0 12px;
+    font-size: 23px;
+    line-height: 1.25;
+  }
+  .prose :global(:is(ul, ol)) {
+    padding-left: 24px;
+  }
+  .prose :global(li) {
+    margin: 8px 0;
+  }
+  .prose :global(blockquote) {
+    box-sizing: border-box;
+    margin: 0 0 36px;
+    padding: 24px;
+    border: 1px solid var(--jc-line);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--jc-text) 4%, var(--jc-ink));
+  }
+  .prose :global(blockquote p) {
+    margin: 0;
+  }
+  .prose :global(blockquote p + p) {
+    margin-top: 14px;
+  }
+  .prose :global(blockquote p:last-child) {
+    font-size: 15px;
+    color: var(--jc-muted);
+  }
+  /* A picture gets the full column. On phones it scrolls sideways, so the text in it stays readable. */
+  .prose :global(p:has(> img)) {
+    max-width: none;
+    margin: 24px 0;
+    overflow-x: auto;
+    border-radius: 8px;
+  }
+  .prose :global(p > img) {
+    display: block;
+    width: 100%;
+    min-width: 720px;
+    height: auto;
+    border-radius: 8px;
+  }
+</style>

@@ -2,12 +2,13 @@
 import { brand } from '@jscebu/brand';
 
 interface Props {
-  current?: 'home' | 'projects' | 'about' | 'links' | 'brand';
+  current?: 'home' | 'projects' | 'articles' | 'about' | 'links' | 'brand';
 }
 
 const { current } = Astro.props;
 const items = [
   { href: '/projects/', label: 'Projects', key: 'projects' },
+  { href: '/articles/', label: 'Articles', key: 'articles' },
   { href: '/about/', label: 'About', key: 'about' },
   { href: '/brand/', label: 'Brand', key: 'brand' },
 ] as const;
@@ -78,6 +79,11 @@ const mark = brand.assets.find((a) => a.id === 'mark-color')!.path;
     padding: 0;
     list-style: none;
     font-size: 13px;
+  }
+  @media (max-width: 380px) {
+    .links {
+      gap: 12px;
+    }
   }
   .links a {
     color: var(--jc-muted);

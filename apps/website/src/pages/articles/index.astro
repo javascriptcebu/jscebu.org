@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import Cursor from '../../components/Cursor.astro';
+import Site from '../../layouts/Site.astro';
+import { longDate } from '../../lib/view';
+
+const articles = (await getCollection('articles')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<Site title="Articles · JS Cebu" description="Write-ups from JavaScript Cebu events and the people who join them." current="articles">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="jc-label">// articles</p>
+      <h1 class="jc-headline"><Cursor text="Articles" blink animate /></h1>
+      <p>Write-ups from our events and the people who join them.</p>
+    </header>
+    <ul class="list">
+      {
+        articles.map(({ id, data }, i) => (
+          <li data-reveal style={`--i: ${i}`}>
+            <h2><a href={`/articles/${id}/`}>{data.title}</a></h2>
+            <p>{data.description}</p>
+            <p class="jc-mono meta">
+              {data.author} · <time datetime={data.date.toISOString().slice(0, 10)}>{longDate(data.date)}</time>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Site>
+
+<style>
+  .list {
+    max-width: 760px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 28px 0;
+    border-top: 1px solid var(--jc-line);
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(24px, 3.4vw, 32px);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  h2 a {
+    color: var(--jc-text);
+    text-decoration: none;
+  }
+  h2 a:hover {
+    color: var(--jc-accent);
+  }
+  li p {
+    max-width: 62ch;
+    margin: 10px 0 0;
+  }
+  .meta {
+    font-size: 13px;
+    color: var(--jc-muted);
+  }
+</style>
