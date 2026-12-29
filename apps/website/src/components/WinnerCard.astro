@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
-/** A Hacktoberfest Cebu award winner: the team photo, what they built, and the source. */
+/** A Hacktoberfest Cebu award winner: a photo of the team or the project, what they built, and the source. */
 interface Props {
   winner: CollectionEntry<'hacktoberfest'>['data']['winners'][number];
   year: number;
@@ -10,14 +10,14 @@ interface Props {
 }
 
 const { winner, year, heading: Heading = 'h3' } = Astro.props;
-const { project, summary, award, repo, photo } = winner;
+const { project, summary, award, repo, photo, alt = `The ${project} team and organizers holding their award at Hacktoberfest Cebu ${year}` } = winner;
 ---
 
 <article>
   <Image
     class="jc-photo"
     src={photo}
-    alt={`The ${project} team and organizers holding their award at Hacktoberfest Cebu ${year}`}
+    alt={alt}
     widths={[480, 800, 1100]}
     sizes="(min-width: 900px) 540px, 100vw"
   />

@@ -35,24 +35,28 @@ export const linkSchema = z.object({
 });
 
 /** One Hacktoberfest Cebu edition. The home page shows the newest edition large and earlier ones small. */
-export const hacktoberfestSchema = <T extends z.ZodType>({ image }: { image: () => T }) =>
-  z.object({
+export const hacktoberfestSchema = <T extends z.ZodType>({ image }: { image: () => T }) => {
+  const winner = z.object({
+    project: z.string(),
+    summary: z.string(),
+    award: z.string(),
+    repo: z.string().url(),
+    /** The team with their award, or the project itself, relative to hacktoberfest.json. */
+    photo: image(),
+    /** Needed when the photo isn't the team with their award. */
+    alt: z.string().optional(),
+  });
+  return z.object({
     id: z.string(),
     year: z.number().int(),
     intro: z.string(),
-    winners: z
-      .array(
-        z.object({
-          project: z.string(),
-          summary: z.string(),
-          award: z.string(),
-          repo: z.string().url(),
-          /** The team with their award, relative to hacktoberfest.json. */
-          photo: image(),
-        }),
-      )
-      .min(1),
+    winners: z.array(winner).min(1),
+    /** A photo of everyone, shown beside the winners while the year is the latest. */
+    group: z.object({ photo: image(), alt: z.string(), caption: z.string() }).optional(),
+    /** Second and third places, shown smaller. */
+    runnersUp: z.array(winner).default([]),
   });
+};
 
 export const pageSchema = z.object({
   title: z.string(),

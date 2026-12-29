@@ -1,5 +1,75 @@
 [
   {
+    "id": "2026",
+    "year": 2026,
+    "intro": "Twenty-one teams entered Hacktoberfest Cebu 2026, which we helped run with other Cebu tech communities. Seven of them won awards.",
+    "winners": [
+      {
+        "project": "Agentica",
+        "summary": "Puts your notes, files and coding agents on one canvas, where you review every change.",
+        "award": "Best overall project",
+        "repo": "https://github.com/Neil-urk12/agentica",
+        "photo": "../assets/hacktoberfest/2026-agentica.jpg",
+        "alt": "The Agentica website, with notes and drawings joined on a canvas"
+      },
+      {
+        "project": "Bantay Baha",
+        "summary": "Warns barangays beside a creek before it floods.",
+        "award": "Best use of AI",
+        "repo": "https://github.com/unknowndevice077/bantay-baha",
+        "photo": "../assets/hacktoberfest/2026-bantay-baha.jpg",
+        "alt": "The Bantay Baha simulator: a 3D creek beside houses, with a panel of water levels"
+      },
+      {
+        "project": "Pinky",
+        "summary": "A dating app for LGBTQ+ people that helps start a respectful conversation.",
+        "award": "Most funny or best Easter egg",
+        "repo": "https://github.com/JoachimRay/Pinky",
+        "photo": "../assets/hacktoberfest/2026-pinky.jpg",
+        "alt": "A chat in Pinky, with suggested messages below the conversation"
+      }
+    ],
+    "group": {
+      "photo": "../assets/hacktoberfest/2026-awarding.jpg",
+      "alt": "Everyone at the awarding, sitting together on the stairs and smiling",
+      "caption": "The awarding at lyf Cebu City, 2026"
+    },
+    "runnersUp": [
+      {
+        "project": "ShiftPane",
+        "summary": "Turns your phone or tablet into a second monitor.",
+        "award": "2nd overall, 3rd best use of AI",
+        "repo": "https://github.com/kwiruu/shiftpane",
+        "photo": "../assets/hacktoberfest/2026-shiftpane.jpg",
+        "alt": "ShiftPane on a phone beside a laptop, showing a calendar and widgets"
+      },
+      {
+        "project": "ProjectTrack",
+        "summary": "Maps public records of DPWH projects across Cebu.",
+        "award": "3rd overall, 2nd best use of AI",
+        "repo": "https://github.com/kaids77/ProjectTRACK",
+        "photo": "../assets/hacktoberfest/2026-projecttrack.jpg",
+        "alt": "ProjectTrack’s map of Cebu with panels for places and project status"
+      },
+      {
+        "project": "ASA Cebu",
+        "summary": "Helps you find your way inside a mall.",
+        "award": "2nd most funny or best Easter egg",
+        "repo": "https://github.com/jirstenchan/asa",
+        "photo": "../assets/hacktoberfest/2026-asa-cebu.jpg",
+        "alt": "A mall floor plan in the ASA Cebu app"
+      },
+      {
+        "project": "GhostBuster",
+        "summary": "Fakes a phone call so you can slip out of an awkward moment.",
+        "award": "3rd most funny or best Easter egg",
+        "repo": "https://github.com/JeriStack/GhostBuster",
+        "photo": "../assets/hacktoberfest/2026-ghostbuster.jpg",
+        "alt": "The GhostBuster mascot, a ghost holding a ringing phone"
+      }
+    ]
+  },
+  {
     "id": "2025",
     "year": 2025,
     "intro": "These four projects were among the winners at Hacktoberfest Cebu 2025, which we ran with PizzaPy and Ethereum Philippines.",

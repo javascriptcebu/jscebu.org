@@ -49,7 +49,7 @@ describe('site content', () => {
     expect(cebby).toMatchObject({ name: 'Cebby', url: 'https://www.getcebby.com', featured: true, status: 'active' });
   });
 
-  it('lists the Hacktoberfest Cebu 2025 winners, each with a team photo that exists in the repo', () => {
+  it('lists the Hacktoberfest Cebu winners, each with a photo that exists in the repo', () => {
     const editions = z.array(hacktoberfestSchema({ image: () => z.string() })).parse(JSON.parse(read('hacktoberfest.json')));
     expect(editions.find((e) => e.year === 2025)?.winners.map((w) => [w.project, w.award])).toEqual([
       ['Totoo Ba Ito?', 'Best overall project'],
@@ -57,7 +57,17 @@ describe('site content', () => {
       ['Quiz Attack', 'Best use of AI'],
       ['BayanihanCebu', 'Best Easter egg'],
     ]);
-    for (const w of editions.flatMap((e) => e.winners)) expect(existsSync(new URL(w.photo, new URL('hacktoberfest.json', content))), w.project).toBe(true);
+    const latest = editions.find((e) => e.year === 2026);
+    expect([...latest!.winners, ...latest!.runnersUp].map((w) => [w.project, w.award])).toEqual([
+      ['Agentica', 'Best overall project'],
+      ['Bantay Baha', 'Best use of AI'],
+      ['Pinky', 'Most funny or best Easter egg'],
+      ['ShiftPane', '2nd overall, 3rd best use of AI'],
+      ['ProjectTrack', '3rd overall, 2nd best use of AI'],
+      ['ASA Cebu', '2nd most funny or best Easter egg'],
+      ['GhostBuster', '3rd most funny or best Easter egg'],
+    ]);
+    for (const w of editions.flatMap((e) => [...e.winners, ...e.runnersUp])) expect(existsSync(new URL(w.photo, new URL('hacktoberfest.json', content))), w.project).toBe(true);
   });
 
   it('keeps the draft 2026 placeholders out of the site', () => {
