@@ -87,18 +87,23 @@ describe('sticker', () => {
 });
 
 describe('lockup-light wordmark', () => {
-  it('overlays the 2025 horizontal lockup with IoU >= 0.90', () => {
+  const cebu = { left: 1392, right: 2220, top: 800, bottom: 1055 };
+
+  it.each([
+    ['the whole wordmark', { left: 1300, right: 5045, top: 0, bottom: 1284 }],
+    ['CEBU alone', cebu],
+  ])('overlays the 2025 horizontal lockup with IoU >= 0.95 for %s', (_, box) => {
     const ref = readPng(new URL('js-horizontal.png', source));
     const ours = renderSvg(svg('lockup-light'), ref.width);
     expect([ours.width, ours.height]).toEqual([ref.width, ref.height]);
-    const markRight = 1300; // the wordmark starts at x 1392 in the reference
     const dark = (r: Raster) =>
       Array.from({ length: r.width * r.height }, (_, i) => {
-        if (i % r.width < markRight || r.data[i * 4 + 3] < 128) return false;
+        const [x, y] = [i % r.width, Math.floor(i / r.width)];
+        if (x < box.left || x >= box.right || y < box.top || y >= box.bottom || r.data[i * 4 + 3] < 128) return false;
         const [R, G, B] = [r.data[i * 4], r.data[i * 4 + 1], r.data[i * 4 + 2]];
         return 0.299 * R + 0.587 * G + 0.114 * B < 60;
       });
-    expect(iou(dark(ours), dark(ref))).toBeGreaterThanOrEqual(0.9);
+    expect(iou(dark(ours), dark(ref))).toBeGreaterThanOrEqual(0.95);
   });
 });
 

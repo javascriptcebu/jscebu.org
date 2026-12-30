@@ -61,7 +61,7 @@ const fonts: FontToken[] = [
     googleFontsUrl: google('Roboto', [900]),
     fontsourcePackage: '@fontsource/roboto',
     weights: [900],
-    role: 'The wordmark only (Roboto Black). It is already outlined in the logo files, so never set other text in it.',
+    role: 'The wordmark only: JAVASCRIPT is Roboto Black, and CEBU is Raleway Bold. Both are already outlined in the logo files, so never set other text in them.',
   },
 ];
 
@@ -78,7 +78,7 @@ const tokensLink = '<link rel="stylesheet" href="https://www.jscebu.org/brand/to
 
 export const brand: Brand = {
   name: 'JavaScript Cebu',
-  version: '0.1.1',
+  version: '0.2.0',
   site: 'https://www.jscebu.org',
 
   colors: [
@@ -110,7 +110,7 @@ export const brand: Brand = {
         'Footer: a full-width ink bar holding the event line in JetBrains Mono 600, yellow on ink, e.g. SAT NOV 21 · 2PM · CEBU CITY · JSCEBU.ORG.',
       ],
       dont: [
-        'No full-color flat logo on yellow. Use the sticker or the one-color lockup.',
+        'No full-color flat logo on yellow. Use the sticker or the ink one-color lockup.',
         'No sentence-case or light-weight headlines. That is Journal.',
         'No gradients, extra colors or hexagon shapes.',
         'No more than one cursor.',
@@ -199,7 +199,7 @@ ${fontLink('interTight', 'jetbrainsMono')}
     <img class="jc-photo" src="https://www.jscebu.org/brand/photos/community-meetup.jpg" alt="The JS Cebu community at a meetup" style="width: 100%; aspect-ratio: 4 / 3;">
     <figcaption class="jc-label" style="margin-top: 8px; font-size: 11px;">The November meetup · Photo: JS Cebu</figcaption>
   </figure>
-  <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.6;">Notes from the November meetup: what worked, what broke, and what we'd do again.</p>
+  <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.6;">Notes from the November meetup: what worked, what broke, and what we'd do again. Salamat, Cebu.</p>
 </article>`,
     },
   ],
@@ -241,7 +241,7 @@ ${fontLink('interTight', 'jetbrainsMono')}
       rules: [
         'English first. Bisaya only in sign-offs, recaps and calls to action.',
         'Never use Bisaya in place of essential information: dates, venues, prices or instructions.',
-        'Use phrases from the list. Phrases marked draft are still being tested.',
+        'Use phrases from the list. Never use a phrase marked draft.',
       ],
     },
     {
@@ -261,7 +261,7 @@ ${fontLink('interTight', 'jetbrainsMono')}
   must: [
     { id: 'yellow', text: 'JS Cebu yellow `#FFDF00` appears.' },
     { id: 'logo-form', text: 'The logo is the sticker (tilted 6–10°, white die-cut edge), or the flat lockup in nav, footer, sponsor walls or small sizes.' },
-    { id: 'logo-on-yellow', text: 'On a yellow background, any flat logo is the one-color version.' },
+    { id: 'logo-on-yellow', text: 'On a yellow background, any flat logo is the ink one-color version.' },
     { id: 'cursor', text: 'The primary headline ends with a block cursor in the contrast color, and the cursor never wraps onto its own line.' },
     { id: 'one-personality', text: "The piece uses one personality's recipe (Poster, Terminal or Journal), not a mix." },
     { id: 'fonts', text: 'It uses only the approved fonts.' },
@@ -288,11 +288,11 @@ ${fontLink('interTight', 'jetbrainsMono')}
       'Event graphics carry the mono event line: WHEN · WHERE · JSCEBU.ORG, e.g. SAT NOV 21 · 2PM · CEBU CITY · JSCEBU.ORG.',
     ],
     phrases: [
-      { bisaya: 'Salamat', english: 'Thanks', use: 'Sign-offs and thank-you posts', status: 'draft' },
+      { bisaya: 'Salamat', english: 'Thanks', use: 'Sign-offs and thank-you posts', status: 'approved' },
       { bisaya: 'Kita-kits', english: 'See you', use: 'The end of event announcements', status: 'draft' },
-      { bisaya: 'Padayon', english: 'Keep going', use: 'Recaps and encouragement', status: 'draft' },
-      { bisaya: 'Code ta!', english: "Let's code", use: 'Calls to action for workshops and hack nights', status: 'draft' },
-      { bisaya: 'Apil na', english: 'Join now', use: 'Registration calls to action, next to the link', status: 'draft' },
+      { bisaya: 'Padayon', english: 'Keep going', use: 'Recaps and encouragement', status: 'approved' },
+      { bisaya: 'Code ta!', english: "Let's code", use: 'Calls to action for workshops and hack nights', status: 'approved' },
+      { bisaya: 'Apil na', english: 'Join now', use: 'Registration calls to action, next to the link', status: 'approved' },
     ],
   },
 
@@ -326,6 +326,15 @@ ${fontLink('interTight', 'jetbrainsMono')}
   ],
 
   changelog: [
+    {
+      version: '0.2.0',
+      date: '2026-12-30',
+      notes: [
+        'The word CEBU in the lockups is now Raleway Bold, the font of the 2025 logo. All four lockup files changed; the mark and sticker did not.',
+        'The fonts are approved as shipped, and only the ink one-color logo goes on yellow.',
+        'Salamat, Padayon, Code ta! and Apil na are approved. Kita-kits is still a draft. The Facebook cover and the Journal example now sign off with "Salamat, Cebu".',
+      ],
+    },
     {
       version: '0.1.1',
       date: '2026-10-30',
