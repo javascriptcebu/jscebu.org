@@ -26,8 +26,9 @@ describe('brand data', () => {
     expect(brand.signatures.map((s) => s.id)).toEqual(['cursor', 'sticker', 'bisaya', 'photos']);
   });
 
-  it('ships every Bisaya phrase as a draft', () => {
-    expect(brand.voice.phrases.every((p) => p.status === 'draft')).toBe(true);
+  it('ships only the Bisaya phrases Dorell approved, with the rest as drafts', () => {
+    const approved = brand.voice.phrases.filter((p) => p.status === 'approved').map((p) => p.bisaya);
+    expect(approved).toEqual(['Salamat', 'Padayon', 'Code ta!', 'Apil na']);
   });
 
   it('gives every personality six uppercase hex colors', () => {

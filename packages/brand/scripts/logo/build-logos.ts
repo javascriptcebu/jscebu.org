@@ -1,6 +1,6 @@
 /**
  * Build every logo variant from the traced mark (source/mark-paths.json) and
- * the Roboto wordmark: SVG masters plus PNG exports in assets/logo/.
+ * the wordmark (JAVASCRIPT in Roboto Black, CEBU in Raleway Bold): SVG masters plus PNG exports in assets/logo/.
  * Idempotent; run with `pnpm --filter @jscebu/brand build:logos`.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -39,8 +39,8 @@ const LOCKUP = {
   /** The mark fills the full height at x 0. */
   markHeight: 1284,
   lines: [
-    { text: 'JAVASCRIPT', weight: 900, left: 1392, top: 312, width: 3653, height: 447 },
-    { text: 'CEBU', weight: 900, left: 1400, top: 817, width: 803, height: 221 },
+    { text: 'JAVASCRIPT', font: 'roboto', weight: 900, left: 1392, top: 312, width: 3653, height: 447 },
+    { text: 'CEBU', font: 'raleway', weight: 700, left: 1400, top: 817, width: 803, height: 221 },
   ],
 } as const;
 
@@ -120,14 +120,15 @@ function stickerTiltedSvg(): string {
 
 // ---------------------------------------------------------------- wordmark
 
-const fonts = new Map<number, opentype.Font>();
-function roboto(weight: number): opentype.Font {
-  if (!fonts.has(weight)) {
-    const file = require.resolve(`@fontsource/roboto/files/roboto-latin-${weight}-normal.woff`);
+const fonts = new Map<string, opentype.Font>();
+function loadFont(family: 'roboto' | 'raleway', weight: number): opentype.Font {
+  const key = `${family}-${weight}`;
+  if (!fonts.has(key)) {
+    const file = require.resolve(`@fontsource/${family}/files/${family}-latin-${weight}-normal.woff`);
     const buf = readFileSync(file);
-    fonts.set(weight, opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)));
+    fonts.set(key, opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)));
   }
-  return fonts.get(weight)!;
+  return fonts.get(key)!;
 }
 
 function layout(font: opentype.Font, text: string, size: number, tracking: number, x0 = 0, baseline = 0) {
@@ -145,7 +146,7 @@ function layout(font: opentype.Font, text: string, size: number, tracking: numbe
 
 /** Fit a line's ink box to the measured box: size from the height, tracking from the width. */
 function wordmarkLine(line: (typeof LOCKUP.lines)[number]): string {
-  const font = roboto(line.weight);
+  const font = loadFont(line.font, line.weight);
   const probe = layout(font, line.text, 1000, 0).getBoundingBox();
   const size = (1000 * line.height) / (probe.y2 - probe.y1);
   const untracked = layout(font, line.text, size, 0).getBoundingBox();

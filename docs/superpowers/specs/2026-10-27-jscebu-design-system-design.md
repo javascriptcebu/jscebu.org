@@ -87,7 +87,7 @@ Success means **you send one link, and what comes back is recognizably JS Cebu w
 | Full-color mark | The source of the sticker |
 | Flat lockup, light | Mark plus black "JAVASCRIPT / CEBU" wordmark, on light backgrounds |
 | Flat lockup, dark | Mark plus white wordmark, on dark backgrounds |
-| One-color mark and lockup, ink and white | Required on yellow backgrounds. The white separators and ring gap become **see-through**, so the background shows through the "JS" lines (prototyped and approved in the brainstorm). **[Proposed amendment, 2026-10-28, awaiting Dorell's confirmation]** On yellow, use **ink**: white on yellow is only 1.3:1. White one-color is for dark backgrounds and photos. |
+| One-color mark and lockup, ink and white | Required on yellow backgrounds. The white separators and ring gap become **see-through**, so the background shows through the "JS" lines (prototyped and approved in the brainstorm). **[Decided, v0.2.0, issue 5]** On yellow, use **ink**: white on yellow is only 1.3:1. White one-color is for dark backgrounds and photos. |
 | Sticker | The full-color mark with a white die-cut outline and an optional soft shadow (§4.3) |
 
 **Source: the original PSD.** Dorell provided it on 2026-10-27, at `~/Downloads/js-cebu-logo.psd` (1166×1299, RGBA, sha256 `d7c26803…2ad2dab`).
@@ -114,7 +114,7 @@ What's inside, checked with `psd-tools`:
 1. Separate the flattened mark into regions by color: ring, white gaps and separators, blue, green, red.
 2. Trace each region on its own, for example with potrace, to get clean Bézier paths.
 3. Rebuild the gradients as SVG `linearGradient`s using the values above.
-4. Set the wordmark in **Roboto Black** and convert it to outlines. Don't trace the letters.
+4. Set the wordmark in **Roboto Black** and convert it to outlines. Don't trace the letters. *Amended in v0.2.0 (issue 4): CEBU in the 2025 horizontal lockup is Raleway Bold, so only JAVASCRIPT is Roboto Black.*
 5. Check fidelity by overlaying the SVG on the flattened mark and on `javascriptcebu/ai-jscebu: public/js-horizontal.png` (5045×1284, the horizontal lockup).
 
 Watch out: `javascriptcebu/jscebu: images/logo/logo.svg` is **not** the logo. It spells "Skeleton" and is left over from a template.
@@ -168,9 +168,9 @@ Yellow alone says "JavaScript." These signatures add "Cebu" and "this community.
 
 ### 4.5 Type
 
-**[Proposed]** These are placeholders from the brainstorm, not final picks:
+**[Decided]** Dorell approved these fonts for v0.2.0 (issue 3):
 
-| Role | Placeholder |
+| Role | Font |
 |---|---|
 | Poster headlines and body | Archivo (900/600), chosen to echo the heavy wordmark |
 | Terminal headlines | Space Grotesk (700) |
@@ -229,7 +229,7 @@ An agent or person checks every piece against this list before sharing it:
 
 - [ ] JS Cebu yellow `#FFDF00` appears.
 - [ ] The logo is the sticker (tilted 6–10°, white die-cut edge), or the flat lockup in nav, footer, sponsor walls or small sizes.
-- [ ] On a yellow background, any flat logo is the one-color version.
+- [ ] On a yellow background, any flat logo is the ink one-color version.
 - [ ] The primary headline ends with a block cursor in the contrast color, and the cursor never wraps onto its own line.
 - [ ] The piece uses one personality's recipe (Poster, Terminal or Journal), not a mix.
 - [ ] It uses only the approved fonts.
